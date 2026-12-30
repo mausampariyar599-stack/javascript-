@@ -1,0 +1,72 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+/* Style the navigation bar */
+nav {
+    background-color: #222; /* Sleek dark background */
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;              /* Clean space between links */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 40px;    /* Space between navbar and your color boxes */
+}
+
+/* Style the links inside the navbar */
+nav a {
+    color: #ffffff;
+    text-decoration: none;  /* Removes the ugly underline */
+    background-color: #3a3a3a;
+    padding: 10px 24px;
+    border-radius: 8px;     /* Smooth rounded button look */
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effect when moving mouse over Home or Youtube */
+nav a:hover {
+    background-color: #ff4757; /* Highlights with a bright accent color */
+    transform: translateY(-2px);
+}
+span{
+    display: block;
+}
+.box{
+    margin: 100px auto 100px;
+    width: 80%;
+    text-align: center;
+    height: 300px;
+    /* background-color: rgb(161, 159, 159); */
+
+}
+.button{width: 100px;
+    height: 100px;
+border: 2px,solid;
+display: inline-block;
+cursor: pointer;
+}
+
+
+
+#red{
+background: red;
+}
+#green {
+background: green;
+}
+#yellow{
+background: yellow;
+}
+#blue{
+background: blue;
+}
+
+
+
+
+
+
+

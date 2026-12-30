@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;padding: 0;
+        box-sizing: border-box;
+    }
+    .clock{
+        height: 20px;
+        width: 100px;
+        border: 2px solid;
+    }
+</style>
+<body>
+    <h1>TIME</h1>
+    <div class="clock"></div>
+    <button id="start">START</button>
+    <button id="stop">STOP</button>
+</body>
+<script>
+//     const clock=document.querySelector('.clock')
+//     const startButton=document.querySelector('#start')
+//     const stopButton=document.querySelector('#stop')
+
+  
+//    startButton.addEventListener('click',function(){
+// const interval= setInterval(function(){
+//     const time=new Date();
+//     // console.log(time.toLocaleTimeString());
+//     clock.innerHTML=time.toLocaleTimeString()
+//    },1000)
+
+//    })
+
+// stopButton.addEventListener('click',function(){
+//     clearInterval(interval)
+// })
+
+
+
+
+const clock = document.querySelector('.clock');
+const startButton = document.querySelector('#start');
+const stopButton = document.querySelector('#stop');
+
+let interval; // 1. Bahira variable banaune
+
+startButton.addEventListener('click', function() {
+    // 2. Yadi pahile nai chaleko chhaina bhane matra suru garne (Double click bata bachna)
+    if (!interval) {
+        interval = setInterval(function() {
+            const time = new Date();
+            clock.innerHTML = time.toLocaleTimeString();
+        }, 1000);
+    }
+});
+
+stopButton.addEventListener('click', function() {
+    clearInterval(interval);
+    interval = null; // 3. Rokepachhi feri START thichna milne banauna
+});
+
+
+
+
+
+
+
+</script>
+</html>

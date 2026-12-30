@@ -1,0 +1,52 @@
+/* Smooth transition for background and text colors */
+body {
+    background-color: #ffffff;
+    color: #222222;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+nav{
+    width:200vw;
+    margin: 20px,auto 100px;
+    display: inline-block;
+    gap: 20px;
+    border:2px,solid;
+    align-content: center;
+    padding: 8px;
+}
+nav a{
+     background-color: #ffa502;
+    color: #222;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: mediumvioletred;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+nav a:hover{
+    transform: translateY(-2px);}
+
+/* Styles applied when Dark Mode is turned ON */
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+/* Style the toggle button inside the navbar */
+#theme-toggle {
+    background-color: #ffa502;
+    color: #222;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#theme-toggle:hover {
+    transform: translateY(-2px);
+}

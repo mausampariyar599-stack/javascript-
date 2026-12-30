@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Stopwatch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #121212;
+            color: #ffffff;
+        }
+        .container {
+            background-color: #1e1e1e;
+            padding: 40px 50px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: #aaaaaa;
+            margin-bottom: 20px;
+        }
+        .clock {
+            font-size: 3.5rem;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums; /* Number change huda text nahallos bhanera */
+            margin-bottom: 30px;
+            color: #00ffcc;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        #start {
+            background-color: #28a745;
+            color: white;
+        }
+        #stop {
+            background-color: #dc3545;
+            color: white;
+        }
+        #reset {
+            background-color: #ffc107;
+            color: #121212;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>STOPWATCH</h1>
+        <div class="clock">00:00:00</div>
+        <div class="buttons">
+            <button id="start">START</button>
+            <button id="stop">STOP</button>
+            <button id="reset">RESET</button>
+        </div>
+    </div>
+
+    <script>
+        const clock = document.querySelector('.clock');
+        const startBtn = document.querySelector('#start');
+        const stopBtn = document.querySelector('#stop');
+        const resetBtn = document.querySelector('#reset');
+
+        let seconds = 0;
+        let interval = null;
+
+        // Time lai 00:00:00 format ma dekhaune function
+        function updateDisplay() {
+            let hrs = Math.floor(seconds / 3600);
+            let mins = Math.floor((seconds % 3600) / 60);
+            let secs = seconds % 60;
+
+            // 10 bhanda sano number ko agadi '0' thapne (e.g., 05)
+            hrs = hrs < 10 ? '0' + hrs : hrs;
+            mins = mins < 10 ? '0' + mins : mins;
+            secs = secs < 10 ? '0' + secs : secs;
+
+            clock.innerHTML = `${hrs}:${mins}:${secs}`;
+        }
+
+        // START button click garda
+        startBtn.addEventListener('click', function() {
+            if (!interval) {
+                interval = setInterval(function() {
+                    seconds++;
+                    updateDisplay();
+                }, 1000);
+            }
+        });
+
+        // STOP button click garda (pause hunchha)
+        stopBtn.addEventListener('click', function() {
+            clearInterval(interval);
+            interval = null;
+        });
+
+        // RESET button click garda (00:00:00 ma farkinchha)
+        resetBtn.addEventListener('click', function() {
+            clearInterval(interval);
+            interval = null;
+            seconds = 0;
+            updateDisplay();
+        });
+    </script>
+
+</body>
+</html>
+

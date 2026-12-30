@@ -1,0 +1,143 @@
+/* [EXPLANATION]: '*' (Universal Selector) le page ko sabai elements lai select garchha.
+   Browser le afai dine extra gap (margin/padding) hatauna yo compulsory lekhinchha.
+   box-sizing: border-box le padding thapda box ko size thulo huna bata rokchha. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f7f6;
+  color: #333;
+}
+
+/* --- NAVBAR --- */
+nav {
+  height: 50px;
+  /* [PAST MISTAKE FIX 4]: Width ma euta matra value hunchha (e.g., 100%). 
+     'width: 20px auto 100px' jasto 3 ota value margin/padding ma matra hunchha, width ma invalid hunchha. */
+  width: 100%;
+  background-color: #2c3e50;
+
+  /* [EXPLANATION - FLEXBOX]: display: flex le bhitra ka items lai eautai line (row) ma lyauchha. */
+  display: flex;
+  /* [PAST MISTAKE FIX 5]:
+     justify-content: center -> Main-axis (Horizontal / daya-baya) center garchha.
+     align-items: center     -> Cross-axis (Vertical / mathi-tala) center garchha. */
+  justify-content: center;
+  align-items: center;
+  gap: 15px; /* Bhitra ka items bich barabar duri rakhna margin bhanda 'gap' best hunchha */
+}
+
+nav a {
+  background-color: #ecf0f1;
+  color: #2c3e50;
+  /* [EXPLANATION - INLINE-FLEX]: Bahira bata inline (afno content jati matra thau line)
+     ra bhitra bata flex (text lai center garne) duitai gun dinchha. */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  padding: 6px 16px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease; /* Hover garda smooth animation dina */
+}
+
+nav a:hover {
+  transform: translateY(-2px); /* Mouse laijada 2px mathi utheko dekhinchha */
+  background-color: #3498db;
+  color: white;
+}
+
+/* --- MAIN CENTER CONTAINER --- */
+.main {
+  /* [PAST MISTAKE FIX 6]: align-items: center le kaam garna container ko height hunai parchha.
+     100vh (pura screen) bata nav ko 50px ghataera baki pura screen yeslai diyeko ho. */
+  height: calc(100vh - 50px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* [VITAL NOTE]: Euta matra line/item huda 'align-items' use garne.
+     'align-content' ta flex-wrap: wrap bhayera dherai rows bhayeko bela matra kaam lagchha. */
+  padding: 20px;
+}
+
+/* --- FORM CARD --- */
+.bmi-form {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Halka shadow le card jasto utheko dekhauchha */
+  width: 100%;
+  max-width: 380px; /* Thulo screen ma 380px bhanda f फराकिलो nahos bhanera */
+
+  /* [EXPLANATION]: flex-direction: column le form bhitra ka items lai mathi bata tala line ma rakhchha */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bmi-form h2 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+.input-group input {
+  padding: 10px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none; /* Click garda aune default kalo border hatauna */
+  transition: border-color 0.2s;
+}
+
+/* User le input box ma click garda border ko color change garna */
+.input-group input:focus {
+  border-color: #3498db;
+}
+
+.button {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer; /* Mouse laijada haat ko ishara dekhauna */
+  margin-top: 5px;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: #219150;
+}
+
+#result {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 8px;
+  min-height: 24px; /* Result aunu aghi pani thau reserve garera rakhchha, layout hallidaina */
+}
+
+#result span {
+  color: #2980b9;
+  font-size: 20px;
+}

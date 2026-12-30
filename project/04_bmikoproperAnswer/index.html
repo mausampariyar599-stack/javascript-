@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator - Complete Notes</title>
+
+  <!-- [PAST MISTAKE FIX 1]: File ko extension (.css) pura lekhne. 'style.cs' bhaye CSS kaam gardaina. -->
+  <!-- [COMMON TRAP 1]: Yadi CSS arko folder (e.g., css/style.css) ma chha bhane folder ko naam pani lekhnuparchha. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- [EXPLANATION]: <nav> le website ko mathillo menu bar banauchha -->
+  <nav>
+    <a href="#">HOME</a>
+    <!-- target="_blank" le link lai naya tab ma kholchha, afno page haraundaina -->
+    <a href="https://youtu.be" target="_blank">YOUTUBE</a>
+  </nav>
+
+  <!-- [EXPLANATION]: .main le screen ko baki pura thau linchha ra form lai center ma rakhchha -->
+  <div class="main">
+    <form class="bmi-form">
+      <h2>BMI Calculator</h2>
+
+      <div class="input-group">
+        <!-- [VITAL NOTE]: label ko 'for' ra input ko 'id' eutai (e.g., "height") rakhda,
+             user le text ("Height") ma click garda pani cursor sidhai input box bhitra janchha. -->
+        <label for="height">Height (in cm)</label>
+
+        <!-- [PAST MISTAKE FIX 2]: Class sadhai <input> mai rakhne, bahira ko <p> wa <div> ma hoina.
+             JavaScript le .value <input> tag bata matra nikalna sakchha. -->
+        <!-- [COMMON TRAP 2]: type="number" rakhda user le ABCD jasto text type garna paudaina.
+             step="any" rakhda decimal number (e.g., 170.5) halda browser le error didaina. -->
+        <input type="number" step="any" id="height" class="height" placeholder="e.g. 170">
+      </div>
+
+      <div class="input-group">
+        <label for="weight">Weight (in kg)</label>
+        <input type="number" step="any" id="weight" class="weight" placeholder="e.g. 65">
+      </div>
+
+      <!-- [EXPLANATION]: <form> bhitra ko button default type="submit" hunchha.
+           Yesle click garda ra keyboard ma Enter thichda form submit garchha. -->
+      <!-- [COMMON TRAP 3]: Yadi form bhitra arko kunai normal button (e.g., Reset) rakhne ho bhane
+           tesma type="button" lekhnuparchha, natra tesle pani form submit gardinchha. -->
+      <button type="submit" class="button">CALCULATE</button>
+
+      <!-- [EXPLANATION]: JavaScript bata calculate bhayeko output yaha aayera baschha -->
+      <div id="result"></div>
+    </form>
+  </div>
+
+  <!-- [PAST MISTAKE FIX 3]: <script> sadhai </body> bhanda thik mathi rakhne.
+       [WHY?]: Browser le HTML mathi bata tala padhdai aauchha. Mathi <head> ma script rakhda
+       HTML elements bannu aghi nai JS run hunchha ra 'null' error aauchha. -->
+  <script src="script.js"></script>
+</body>
+</html>

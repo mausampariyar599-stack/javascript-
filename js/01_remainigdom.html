@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="parent">
+        <ul class="day">
+            <li>
+            sunday
+            </li>
+        </ul>
+    </div>
+</body>
+<script>
+const div=document.createElement('div')
+console.log(div);
+div.className="main"
+div.id=Math.round(Math.random()*10+1)
+div.setAttribute("tittle","ti")
+div.style.color="red"
+div.style.backgroundColor="black"
+div.innerHTML="Masu"
+const add=document.createTextNode("Mausam programming")
+div.appendChild(add)
+document.body.appendChild(div)
+</script>
+<script>
+const week=(days)=>{
+const li=document.createElement('li')
+li.innerHTML=`${days}`
+document.querySelector('.day').appendChild(li)
+
+
+}
+week("monday")
+week("tuesday")
+week("wednesday")
+
+
+
+
+
+
+
+
+
+
+</script>
+</html>
